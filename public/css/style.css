@@ -1,0 +1,303 @@
+
+/* ==============================
+   GENERAL PAGE DESIGN
+============================== */
+
+:root {
+    --primary: #1e3a5f;
+    --primary-light: #2f5d8a;
+    --background: #f4f7fb;
+    --white: #ffffff;
+    --text: #263445;
+    --muted: #7b8794;
+    --border: #e5eaf0;
+    --success: #198754;
+    --danger: #dc3545;
+    --warning: #d99a18;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* ==============================
+   SIDEBAR
+============================== */
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 250px;
+    height: 100vh;
+    background: var(--primary);
+    color: var(--white);
+    padding: 28px 18px;
+    z-index: 1000;
+}
+
+.sidebar-brand {
+    font-size: 21px;
+    font-weight: bold;
+    margin-bottom: 40px;
+    padding-left: 12px;
+}
+
+.sidebar-label {
+    color: #aebed0;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 25px 12px 12px;
+}
+
+.sidebar-link {
+    display: block;
+    color: #dce6f0;
+    padding: 13px 14px;
+    border-radius: 8px;
+    margin-bottom: 7px;
+    transition: 0.2s;
+}
+
+.sidebar-link:hover,
+.sidebar-link.active {
+    background: var(--primary-light);
+    color: var(--white);
+}
+
+/* ==============================
+   MAIN CONTENT
+============================== */
+
+.main-content {
+    margin-left: 250px;
+    padding: 32px;
+    min-height: 100vh;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 28px;
+}
+
+.page-title {
+    font-size: 26px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.page-subtitle {
+    color: var(--muted);
+    margin-top: 7px;
+}
+
+/* ==============================
+   DASHBOARD STAT CARDS
+============================== */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 28px;
+}
+
+.stat-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+    box-shadow: 0 2px 8px rgba(30, 58, 95, 0.04);
+}
+
+.stat-label {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.stat-value {
+    font-size: 29px;
+    font-weight: bold;
+    color: var(--primary);
+}
+
+/* ==============================
+   CONTENT CARDS AND TABLES
+============================== */
+
+.content-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 8px rgba(30, 58, 95, 0.04);
+}
+
+.content-card-title {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+.table {
+    margin-bottom: 0;
+    vertical-align: middle;
+}
+
+.table thead th {
+    background: #f5f8fc;
+    color: #65758a;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    padding: 15px;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+}
+
+.table tbody td {
+    padding: 15px;
+    border-color: var(--border);
+}
+
+.table tbody tr:hover {
+    background: #f8fafd;
+}
+
+/* ==============================
+   BUTTONS
+============================== */
+
+.btn {
+    border-radius: 7px;
+    padding: 9px 15px;
+    font-weight: 600;
+}
+
+.btn-primary {
+    background: var(--primary);
+    border-color: var(--primary);
+}
+
+.btn-primary:hover {
+    background: var(--primary-light);
+    border-color: var(--primary-light);
+}
+
+/* ==============================
+   STATUS LABELS
+============================== */
+
+.status-badge {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status-borrowed {
+    background: #e7f0ff;
+    color: #245ca6;
+}
+
+.status-overdue {
+    background: #fdeaea;
+    color: #c0392b;
+}
+
+.status-returned {
+    background: #e5f5ec;
+    color: #198754;
+}
+
+/* ==============================
+   FORMS
+============================== */
+
+.form-control,
+.form-select {
+    padding: 10px 12px;
+    border-radius: 7px;
+    border-color: var(--border);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--primary-light);
+    box-shadow: 0 0 0 3px rgba(47, 93, 138, 0.12);
+}
+
+.form-label {
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+
+@media (max-width: 992px) {
+    .sidebar {
+        width: 210px;
+    }
+
+    .main-content {
+        margin-left: 210px;
+        padding: 24px;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+    }
+
+    .sidebar-brand {
+        margin-bottom: 20px;
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 18px;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .page-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 420px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+}
